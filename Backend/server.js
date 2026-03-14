@@ -12,7 +12,22 @@ const port = 5000;
 // EARTH ENGINE AUTH
 // ===============================
 
-const privateKey = require("./privatekey.json");
+const ee = require("@google/earthengine");
+
+const privateKey = {
+  client_email: process.env.GOOGLE_CLIENT_EMAIL,
+  private_key: process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n')
+};
+
+ee.data.authenticateViaPrivateKey(
+  privateKey,
+  () => {
+    console.log("Earth Engine authenticated");
+  },
+  (err) => {
+    console.error("Auth error:", err);
+  }
+);
 
 ee.data.authenticateViaPrivateKey(privateKey, () => {
 
